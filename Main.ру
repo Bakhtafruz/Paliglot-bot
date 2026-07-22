@@ -1,0 +1,45 @@
+import telebot
+from telebot import types
+
+TOKEN = "8881375442:AAFUYe8I4HDRkvEC50whvVa_W-OH4RFu27Y"
+bot = telebot.TeleBot(TOKEN)
+
+
+# 1. Приветствие и клавиатура с кнопкой
+@bot.message_handler(commands=["start"])
+def start(message):
+    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+    btn_schedule = types.KeyboardButton("📅 Расписание уроков")
+    markup.add(btn_schedule)
+
+    text = (
+        "Привет! Добро пожаловать в Paliglot Academy! 🎓\n\n"
+        "Нажмите на кнопку ниже, чтобы посмотреть расписание занятий."
+    )
+
+    bot.send_message(message.chat.id, text, reply_markup=markup)
+
+
+# 2. Вывод расписания
+@bot.message_handler(func=lambda msg: msg.text == "📅 Расписание уроков")
+@bot.message_handler(commands=["schedule"])
+def send_schedule(message):
+    text = (
+        "📅 **РАСПИСАНИЕ ЗАНЯТИЙ PALIGLOT ACADEMY**\n\n"
+        "📅 **Понедельник / Среда / Пятница:**\n"
+        "• **Starter:** 08:00 – 10:00\n"
+        "• **Elementary:** 10:00 – 12:00\n"
+        "• **Elementary II:** 13:00 – 15:00\n\n"
+        "📅 **Вторник / Четверг / Суббота:**\n"
+        "• **Starter:** 08:00 – 10:00\n"
+        "• **Beginner:** 10:00 – 12:00\n"
+        "• **Pre-Intermediate:** 13:00 – 15:00\n\n"
+        "✨ *Your future starts here!*"
+    )
+
+    bot.send_message(message.chat.id, text, parse_mode="Markdown")
+
+
+# 3. Запуск бота
+print("Бот запущен!")
+bot.infinity_polling()
